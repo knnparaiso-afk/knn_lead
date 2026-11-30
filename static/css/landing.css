@@ -181,6 +181,46 @@ h3 {
     font-size:8px;
     color:#b4a9c6;
     letter-spacing:.22em}
+.evergreen-art {
+    aspect-ratio:1.08;
+    overflow:hidden;
+    border:1px solid #ffffff20;
+    border-radius:20px;
+    background:#10121d;
+    box-shadow:0 28px 70px #0006}
+.evergreen-art::after {
+    position:absolute;
+    inset:0;
+    content:"";
+    background:linear-gradient(180deg,#090b1633 0%,transparent 35%,#070913e8 100%)}
+.evergreen-art .evergreen-photo {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:54% center;
+    mix-blend-mode:normal}
+.evergreen-label,.evergreen-caption { position:absolute; z-index:1; left:clamp(22px,4vw,42px); right:clamp(22px,4vw,42px); }
+.evergreen-label {
+    top:clamp(22px,4vw,38px);
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    width:max-content;
+    padding:10px 14px;
+    border:1px solid #ffffff40;
+    border-radius:100px;
+    background:#090b16a8;
+    color:#fff;
+    font-size:9px;
+    font-weight:750;
+    letter-spacing:.15em;
+    backdrop-filter:blur(8px)}
+.evergreen-label i { width:7px; height:7px; border-radius:50%; background:var(--orange); box-shadow:0 0 14px #ff5b1680; }
+.evergreen-caption { bottom:clamp(28px,5vw,50px); display:grid; gap:10px; }
+.evergreen-caption span { color:#ffb08a; font-size:9px; font-weight:750; letter-spacing:.18em; }
+.evergreen-caption strong { max-width:430px; color:#fff; font-size:clamp(30px,4vw,52px); line-height:1.05; letter-spacing:-.05em; text-shadow:0 2px 20px #0005; }
 .movement-strip {
     display:flex;
     align-items:center;
