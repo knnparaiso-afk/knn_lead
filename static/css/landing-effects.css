@@ -274,6 +274,32 @@ html.has-scroll-effects { scroll-padding-top: calc(var(--header-height, 82px) + 
     background: linear-gradient(90deg, #a18aef, #ff7d3b 80%, #ffd5b0);
     box-shadow: 0 0 12px #ff874a80;
 }
+.section-progress {
+    display: none;
+    position: absolute;
+    z-index: 3;
+    inset-inline-start: max(14px, calc((100% - var(--landing-content-width, 1160px)) / 2 - 20px));
+    width: 2px;
+    overflow: hidden;
+    pointer-events: none;
+    background: #bba4e32b;
+}
+.section-progress > span {
+    display: block;
+    height: 100%;
+    transform: scaleY(var(--section-progress, 0));
+    transform-origin: top;
+    background: linear-gradient(#bba4e3, #e79873);
+    opacity: .8;
+}
+@media screen and (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+    .section-progress:not([hidden]) { display: block; }
+}
+.landing-institutional .reading-progress { height: 2px; }
+.landing-institutional .reading-progress > span {
+    background: linear-gradient(90deg, #bba4e3, #e79873);
+    box-shadow: none;
+}
 .skip-content {
     position: fixed;
     top: 10px;
@@ -350,34 +376,54 @@ html.has-scroll-effects { scroll-padding-top: calc(var(--header-height, 82px) + 
     background-size: 64px 64px;
     mask-image: radial-gradient(ellipse, #000, transparent 68%);
 }
-.hero-scroll {
+.hero-bottom {
     position: relative;
     z-index: 1;
+    padding-bottom: 24px;
+}
+.hero-bottom a {
     display: flex;
     align-items: center;
-    gap: 24px;
-    padding-top: 8px;
-    padding-bottom: 24px;
-    color: #c8bdd9;
-    font-size: 8px;
-    letter-spacing: .15em;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 48px;
+    border-top: 1px solid #ffffff24;
+    color: #e1d9ec;
+    font-size: 14px;
 }
-.hero-scroll > a { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
-.scroll-cue {
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 42px;
-    border: 1px solid #bda3e840;
-    border-radius: 22px;
-    color: #ffa36d;
-    font-size: 19px;
-    animation: scroll-nudge 2.6s ease-in-out infinite;
+.hero-bottom a span { color: #ffad85; font-size: 18px; }
+.landing-institutional .hero {
+    background: radial-gradient(ellipse at 92% 18%, #3d2f53, transparent 55%), #15131c;
 }
-.scroll-cue-label { color: #a99abf; letter-spacing: .03em; }
-.hero-scroll-line { flex: 1; height: 1px; background: linear-gradient(90deg, #b69bdf30, transparent); }
-.hero-scroll-index { color: #92849e; white-space: nowrap; }
-@keyframes scroll-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+.landing-home.landing-institutional .hero h1 {
+    max-width: 13ch;
+    font-size: clamp(36px, 4.5vw, 72px);
+    text-wrap: wrap;
+}
+.landing-institutional .hero-location { color: #d3beff; }
+.landing-home.landing-institutional .hero-grid {
+    gap: clamp(24px, 4vw, 72px);
+    min-height: 0;
+    padding-block: clamp(36px, 6vw, 96px);
+}
+.landing-institutional .hero-art.evergreen-art { aspect-ratio: 1280 / 853; }
+.landing-institutional .hero-art .evergreen-photo {
+    border: 0;
+    border-radius: inherit;
+    box-shadow: none;
+    object-position: center;
+}
+.landing-home .method-figure { margin: 0; }
+.landing-home .method-figure .network-photo { aspect-ratio: 1200 / 661; }
+.landing-home .courses-intro-text { display: block; }
+.landing-home .course-grid article h3 { margin-top: 0; }
+.landing-institutional .course-grid article:first-child,
+.landing-institutional .course-grid article { background: #211d2a; }
+.landing-institutional .final { background: #221b2c; }
+@media (max-width: 760px) {
+    .landing-home.landing-institutional .hero h1 { max-width: 16ch; }
+    .landing-institutional .hero-art.evergreen-art { max-width: none; margin: 0; }
+}
 .depth-photo { position: relative; min-width: 0; }
 .landing-home [data-reveal="left"] { --reveal-x: -28px; --reveal-y: 0px; }
 .landing-home [data-reveal="right"] { --reveal-x: 28px; --reveal-y: 0px; }
@@ -393,7 +439,7 @@ html.has-scroll-effects { scroll-padding-top: calc(var(--header-height, 82px) + 
 }
 @media (min-width: 1100px) and (min-height: 800px) and (hover: hover) and (prefers-reduced-motion: no-preference) {
     html.has-scroll-effects { scroll-snap-type: y proximity; }
-    .landing-home :is(.hero, .method-section, .courses-section, #unidade, .final) { scroll-snap-align: start; }
+    .landing-home:not(.landing-institutional) :is(.hero, .method-section, .courses-section, #unidade, .final) { scroll-snap-align: start; }
 }
 @media (max-width: 1050px) {
     .landing-home .top { gap: 14px; }
@@ -419,11 +465,6 @@ html.has-scroll-effects { scroll-padding-top: calc(var(--header-height, 82px) + 
     }
     .landing-home .top nav::-webkit-scrollbar { display: none; }
     .landing-home .top nav a { flex: 0 0 auto; padding: 10px; min-height: 40px; font-size: 10px; }
-    .hero-scroll { gap: 14px; padding: 18px 22px 24px; }
-    .hero-scroll > a { font-size: 7px; gap: 10px; }
-    .hero-scroll > a > span:nth-child(2) { display: none; }
-    .scroll-cue-label { font-size: 10px; }
-    .hero-scroll-index { font-size: 7px; }
     .depth-grid { display: none; }
     .depth-orbit { width: 110vw; top: 30%; opacity: .5; }
 }
@@ -432,11 +473,10 @@ html.has-scroll-effects { scroll-padding-top: calc(var(--header-height, 82px) + 
     html.has-scroll-effects { scroll-snap-type: none; }
     .landing-home [data-parallax] { transform: none !important; }
     .landing-home [data-reveal].is-pending { opacity: 1; transform: none; }
-    .landing-home .scroll-cue { animation: none; }
 }
 @media print {
     html.has-scroll-effects { scroll-snap-type: none; }
-    .reading-progress, .hero-scroll, .hero-depth, .final-depth, .skip-content { display: none; }
+    .reading-progress, .hero-bottom, .hero-depth, .final-depth, .skip-content { display: none; }
     .landing-home .top { position: static; }
     .landing-home [data-parallax] { transform: none !important; }
     .conversion-page [data-reveal].is-scroll-linked { opacity: 1 !important; transform: none !important; animation: none !important; }

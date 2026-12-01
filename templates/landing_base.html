@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% block title %}KNN Idiomas | Paraisópolis{% endblock %}</title>
-<meta name="description" content="Aprenda inglês e outros idiomas com a KNN Paraisópolis. Conversação desde a primeira aula, método acolhedor e cursos para todas as idades.">
+<meta name="description" content="{% block description %}Aprenda inglês na KNN Paraisópolis. Conheça a escola e as turmas da unidade.{% endblock %}">
 <meta property="og:title" content="KNN Idiomas | Paraisópolis">
-<meta property="og:description" content="Um novo idioma. Novas possibilidades. Conheça os cursos de inglês, espanhol e outros idiomas na KNN Paraisópolis.">
+<meta property="og:description" content="{% block share_description %}Conheça o curso de inglês da KNN Paraisópolis.{% endblock %}">
 <meta property="og:image" content="{{ url_for('static', filename='img/logo-knn-branco.png', _external=True) }}">
 <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') | v }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') | v }}">

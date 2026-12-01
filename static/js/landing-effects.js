@@ -133,6 +133,10 @@
     const root = document.documentElement;
     const progress = document.querySelector('[data-scroll-progress]');
     const progressFill = document.querySelector('[data-scroll-progress-fill]');
+    const sectionProgress = document.querySelector('[data-section-progress]');
+    const sectionProgressStart = sectionProgress && document.querySelector('.hero-bottom');
+    const sectionProgressEnd = sectionProgress && document.getElementById('avaliacoes');
+    const desktopProgress = window.matchMedia('(min-width: 761px)');
     const nav = document.querySelector('[data-scroll-nav]');
     const sections = nav ? Array.from(nav.querySelectorAll('a[href^="#"]')).map(link => ({
         link, section: document.getElementById(link.hash.slice(1)),
@@ -153,6 +157,17 @@
         const viewport = window.innerHeight;
         const scroll = Math.max(0, window.scrollY);
         const height = header.getBoundingClientRect().height;
+        if (sectionProgressStart && sectionProgressEnd && desktopProgress.matches && !reducedMotion) {
+            const origin = sectionProgress.parentElement.getBoundingClientRect().top;
+            const start = sectionProgressStart.getBoundingClientRect().bottom;
+            const end = sectionProgressEnd.getBoundingClientRect().bottom;
+            const length = Math.max(0, end - start);
+            const fill = length ? Math.max(0, Math.min(1, (viewport * .65 - start) / length)) : 0;
+            sectionProgress.style.top = `${start - origin}px`;
+            sectionProgress.style.height = `${length}px`;
+            sectionProgress.style.setProperty('--section-progress', fill.toFixed(4));
+            sectionProgress.hidden = length === 0;
+        }
         if (height !== headerHeight) {
             headerHeight = height;
             root.style.setProperty('--header-height', `${Math.ceil(height)}px`);
