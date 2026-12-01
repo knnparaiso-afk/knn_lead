@@ -48,12 +48,11 @@
     </div>
     {% endif %}
   </div>
+  {% if direto %}
   <div class="wrap hero-bottom">
-    <a class="text-link" href="{{ '#metodo' if direto else '#cursos' }}">
-      {{ 'Conheça o método KNN' if direto else 'Veja as turmas de inglês' }}
-      <span aria-hidden="true">↓</span>
-    </a>
+    <a class="text-link" href="#metodo">Conheça o método KNN <span aria-hidden="true">↓</span></a>
   </div>
+  {% endif %}
 </section>
 {% if direto %}
 {{ bridge() }}
@@ -90,8 +89,13 @@
       <p>O método KNN foi desenvolvido para brasileiros e prioriza o uso do inglês em situações do dia a dia.</p>
     </div>
     <div class="method-grid">
-      <figure class="method-figure">
-        <img class="network-photo" src="{{ url_for('static', filename='img/knn-rede-bandeira.webp') | v }}" alt="Três pessoas com uma bandeira da KNN" width="1200" height="661" loading="lazy" decoding="async">
+      <figure class="method-figure"{% if not direto %} data-parallax="0.035"{% endif %}>
+        <img class="network-photo"
+             src="{{ url_for('static', filename='img/knn-skate-1600.webp') | v }}"
+             srcset="{{ url_for('static', filename='img/knn-skate-800.webp') | v }} 800w, {{ url_for('static', filename='img/knn-skate-1600.webp') | v }} 1600w"
+             sizes="(max-width: 760px) calc(100vw - 44px), (min-width: 1900px) 808px, 44vw"
+             alt="Skatista fazendo uma manobra à frente do letreiro da KNN"
+             width="1600" height="1066" loading="lazy" decoding="async">
       </figure>
       <div class="method-points">
         <article><div><h3>Conversação desde a primeira aula</h3><p>Você pratica falando e ouvindo em inglês, mesmo se estiver começando do zero.</p></div></article>

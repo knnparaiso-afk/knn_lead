@@ -414,7 +414,7 @@ html.has-scroll-effects { scroll-padding-top: calc(var(--header-height, 82px) + 
     object-position: center;
 }
 .landing-home .method-figure { margin: 0; }
-.landing-home .method-figure .network-photo { aspect-ratio: 1200 / 661; }
+.landing-home .method-figure .network-photo { aspect-ratio: auto; }
 .landing-home .courses-intro-text { display: block; }
 .landing-home .course-grid article h3 { margin-top: 0; }
 .landing-institutional .course-grid article:first-child,

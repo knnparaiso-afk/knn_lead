@@ -134,7 +134,7 @@
     const progress = document.querySelector('[data-scroll-progress]');
     const progressFill = document.querySelector('[data-scroll-progress-fill]');
     const sectionProgress = document.querySelector('[data-section-progress]');
-    const sectionProgressStart = sectionProgress && document.querySelector('.hero-bottom');
+    const sectionProgressStart = sectionProgress && document.getElementById('inicio');
     const sectionProgressEnd = sectionProgress && document.getElementById('avaliacoes');
     const desktopProgress = window.matchMedia('(min-width: 761px)');
     const nav = document.querySelector('[data-scroll-nav]');
